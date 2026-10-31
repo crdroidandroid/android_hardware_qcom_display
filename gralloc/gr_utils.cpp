@@ -1373,6 +1373,14 @@ int GetImplDefinedFormat(uint64_t usage, int format) {
         gr_format = HAL_PIXEL_FORMAT_NV21_ENCODEABLE;  // NV21
       } else if (usage & GRALLOC_USAGE_PRIVATE_HEIF) {
         gr_format = HAL_PIXEL_FORMAT_NV12_HEIF;
+      } else if (format == HAL_PIXEL_FORMAT_YCbCr_420_888 &&
+                 !(usage & (BufferUsage::CAMERA_OUTPUT | BufferUsage::CAMERA_INPUT))) {
+        // Flexible YUV for a codec. The Codec2 HAL decodes to UBWC and converts
+        // into this buffer with C2D; it lays NV12 out at 512x512 (the kona
+        // layout) and rejects anything smaller. YCbCr_420_SP_VENUS is 128x32
+        // here because the msmnile camera and video driver need that, so give
+        // these buffers the NV12 512 layout, which both sides agree on.
+        gr_format = HAL_PIXEL_FORMAT_NV12_HEIF;
       } else if (format == HAL_PIXEL_FORMAT_YCbCr_420_888) {
         gr_format = HAL_PIXEL_FORMAT_YCbCr_420_SP_VENUS;
       } else {
