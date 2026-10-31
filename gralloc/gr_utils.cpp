@@ -1668,6 +1668,7 @@ void GetYuvSubSamplingFactor(int32_t format, int *h_subsampling, int *v_subsampl
     case HAL_PIXEL_FORMAT_NV21_ENCODEABLE:
     case HAL_PIXEL_FORMAT_NV21_ZSL:
     case HAL_PIXEL_FORMAT_YV12:
+    case HAL_PIXEL_FORMAT_NV12_HEIF:
       *h_subsampling = 1;
       *v_subsampling = 1;
       break;
@@ -1681,7 +1682,6 @@ void GetYuvSubSamplingFactor(int32_t format, int *h_subsampling, int *v_subsampl
     case HAL_PIXEL_FORMAT_Y8:
     case HAL_PIXEL_FORMAT_BLOB:
     case HAL_PIXEL_FORMAT_RAW_OPAQUE:
-    case HAL_PIXEL_FORMAT_NV12_HEIF:
     default:
       *h_subsampling = 0;
       *v_subsampling = 0;
