@@ -736,8 +736,12 @@ void HWCDisplay::BuildLayerStack() {
     bool hdr_layer = layer->input_buffer.color_metadata.colorPrimaries == ColorPrimaries_BT2020 &&
                      (layer->input_buffer.color_metadata.transfer == Transfer_SMPTE_ST2084 ||
                      layer->input_buffer.color_metadata.transfer == Transfer_HLG);
-    if (hdr_layer && !disable_hdr_handling_) {
-      // Dont honor HDR when its handling is disabled
+    if (hdr_layer && disable_hdr_handling_ && !layer->input_buffer.flags.secure) {
+      // With HDR handling disabled, compose HDR layers on the GPU so that
+      // SurfaceFlinger tonemaps them to the SDR output. Composing them on
+      // hardware without HDR handling scans the PQ/HLG signal out untouched.
+      layer->flags.skip = true;
+    } else if (hdr_layer) {
       layer->input_buffer.flags.hdr = true;
       layer_stack_.flags.hdr_present = true;
     }
