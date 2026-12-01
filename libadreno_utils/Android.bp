@@ -1,0 +1,14 @@
+// Open-source replacement for Qualcomm's libadreno_utils.so (Adreno 6xx, written for A640).
+// Installed as libadreno_utils.so; ship it instead of the vendor blob (drop the blob from
+// proprietary-files and add libadreno_utils_oss to PRODUCT_PACKAGES).
+cc_library_shared {
+    name: "libadreno_utils_oss",
+    stem: "libadreno_utils",
+    vendor: true,
+    srcs: ["adreno_utils.c"],
+    cflags: [
+        "-Wall",
+        "-Werror",
+        "-fvisibility=hidden",
+    ],
+}
