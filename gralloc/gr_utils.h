@@ -34,6 +34,11 @@
 #include "gralloc_priv.h"
 #include "qdMetaData.h"
 
+// AIDL PixelFormat::RG_1616_UINT (AHARDWAREBUFFER_FORMAT_R16G16_UINT), not in the HIDL headers
+#ifndef HAL_PIXEL_FORMAT_RG_1616_UINT
+#define HAL_PIXEL_FORMAT_RG_1616_UINT 0x3A
+#endif
+
 #define SZ_2M 0x200000
 #define SZ_1M 0x100000
 #define SZ_4K 0x1000

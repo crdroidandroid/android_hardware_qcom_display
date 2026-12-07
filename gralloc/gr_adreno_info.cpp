@@ -190,7 +190,11 @@ ADRENOPIXELFORMAT AdrenoMemInfo::GetGpuPixelFormat(int hal_format) {
     case HAL_PIXEL_FORMAT_BGRA_8888:
       return ADRENO_PIXELFORMAT_B8G8R8A8_UNORM;
     case HAL_PIXEL_FORMAT_RGB_888:
+    // Same 3-byte layout; the GPU layout does not depend on channel order.
+    case HAL_PIXEL_FORMAT_BGR_888:
       return ADRENO_PIXELFORMAT_R8G8B8;
+    case HAL_PIXEL_FORMAT_RG_1616_UINT:
+      return ADRENO_PIXELFORMAT_R16G16_UINT;
     case HAL_PIXEL_FORMAT_RGB_565:
       return ADRENO_PIXELFORMAT_B5G6R5;
     case HAL_PIXEL_FORMAT_BGR_565:

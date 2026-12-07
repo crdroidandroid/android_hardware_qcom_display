@@ -543,6 +543,16 @@ static Error getComponentSizeAndOffset(int32_t format, PlaneLayoutComponent &com
         return Error::BAD_VALUE;
       }
       break;
+    case static_cast<int32_t>(HAL_PIXEL_FORMAT_RG_1616_UINT):
+      comp.sizeInBits = 16;
+      if (comp.type.value == android::gralloc4::PlaneLayoutComponentType_R.value) {
+        comp.offsetInBits = 0;
+      } else if (comp.type.value == android::gralloc4::PlaneLayoutComponentType_G.value) {
+        comp.offsetInBits = 16;
+      } else {
+        return Error::BAD_VALUE;
+      }
+      break;
     case static_cast<int32_t>(HAL_PIXEL_FORMAT_RGBA_FP16):
       if (comp.type.value == android::gralloc4::PlaneLayoutComponentType_R.value) {
         comp.sizeInBits = 16;

@@ -138,6 +138,7 @@ bool IsUncompressedRGBFormat(int format) {
     case HAL_PIXEL_FORMAT_XBGR_2101010:
     case HAL_PIXEL_FORMAT_RGBA_FP16:
     case HAL_PIXEL_FORMAT_BGR_888:
+    case HAL_PIXEL_FORMAT_RG_1616_UINT:
       return true;
     default:
       break;
@@ -201,6 +202,7 @@ uint32_t GetBppForUncompressedRGB(int format) {
     case HAL_PIXEL_FORMAT_BGRA_1010102:
     case HAL_PIXEL_FORMAT_ABGR_2101010:
     case HAL_PIXEL_FORMAT_BGRX_1010102:
+    case HAL_PIXEL_FORMAT_RG_1616_UINT:
     case HAL_PIXEL_FORMAT_XBGR_2101010:
       bpp = 4;
       break;
@@ -1151,8 +1153,10 @@ int GetBufferLayout(private_handle_t *hnd, uint32_t stride[4], uint32_t offset[4
       stride[0] = static_cast<uint32_t>(hnd->width * 2);
       break;
     case HAL_PIXEL_FORMAT_RGB_888:
+    case HAL_PIXEL_FORMAT_BGR_888:
       stride[0] = static_cast<uint32_t>(hnd->width * 3);
       break;
+    case HAL_PIXEL_FORMAT_RG_1616_UINT:
     case HAL_PIXEL_FORMAT_RGBA_8888:
     case HAL_PIXEL_FORMAT_BGRA_8888:
     case HAL_PIXEL_FORMAT_RGBX_8888:
