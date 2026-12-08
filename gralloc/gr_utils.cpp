@@ -1372,6 +1372,14 @@ int GetImplDefinedFormat(uint64_t usage, int format) {
     if ((usage & GRALLOC_USAGE_PRIVATE_ALLOC_UBWC || usage & GRALLOC_USAGE_PRIVATE_ALLOC_UBWC_PI)
         && format != HAL_PIXEL_FORMAT_YCbCr_420_888) {
       gr_format = HAL_PIXEL_FORMAT_YCbCr_420_SP_VENUS_UBWC;
+    } else if (usage & BufferUsage::VIDEO_DECODER) {
+      // Decoder output that is not UBWC: the v4l2_codec2 decoders ask for
+      // flexible YUV and write linear NV12 in the video driver's layout.
+      // Without this, a buffer bound for the display (COMPOSER_OVERLAY)
+      // came out RGBA_8888, the decoder wrote NV12 into it and RenderEngine
+      // aborted importing it as YUV. Ahead of VIDEO_ENCODER so that decoder
+      // output feeding an encoder input surface keeps the driver's layout.
+      gr_format = HAL_PIXEL_FORMAT_YCbCr_420_SP_VENUS;
     } else if (usage & BufferUsage::VIDEO_ENCODER) {
       if (usage & GRALLOC_USAGE_PRIVATE_VIDEO_NV21_ENCODER) {
         gr_format = HAL_PIXEL_FORMAT_NV21_ENCODEABLE;  // NV21
