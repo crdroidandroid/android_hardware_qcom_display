@@ -4,6 +4,12 @@
 cc_library_shared {
     name: "libadreno_utils_oss",
     stem: "libadreno_utils",
+    // A640 only: devices with another GPU that ship the vendor blob set
+    // qtidisplay.adreno_utils_blob to true (both install to the same path).
+    enabled: select(soong_config_variable("qtidisplay", "adreno_utils_blob"), {
+        "true": false,
+        default: true,
+    }),
     vendor: true,
     srcs: ["adreno_utils.c"],
     cflags: [
